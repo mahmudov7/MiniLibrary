@@ -7,44 +7,46 @@ namespace Infrastructure.Repositories;
 
 public class AuthorRepository : IAuthorRepository
 {
-    public void Add(Author author)
+    public async Task Add(Author author)
     {
         using var con = Database.Connection();
         con.Open();
         var s = "insert into authors (Name,Country) values (@Name,@Country)";
-        con.Execute(s,author);
+        await con.ExecuteAsync(s,author);
     }
 
-    public void Delete(int id)
+    public async Task Delete(int id)
     {
         using var con = Database.Connection();
         con.Open();
         var s = "Delete from Authors where Id=@id";
-        con.Execute(s,new {id});
+        await con.ExecuteAsync(s,new {id});
     }
 
-    public List<Author> GetAll()
+    public async Task<List<Author>> GetAll()
     {
         using var conn = Database.Connection();
         conn.Open();
         var s="select * from Authors";
-        return conn.Query<Author>(s).ToList();
+        var b = await conn.QueryAsync<Author>(s);
+        return b.ToList();
     }
 
-    public Author? GetById(int id)
+    public async Task<Author?> GetById(int id)
     {
         using var conn = Database.Connection();
         conn.Open();
         var s = "select * from authors where Id=@id";
-        return conn.QueryFirstOrDefault<Author>(s, new{id});
+        var b = await conn.QueryFirstOrDefaultAsync<Author>(s, new{id});
+        return b;
     }
 
-    public void Update(Author author)
+    public async Task Update(Author author)
     {
         using var con = Database.Connection();
         con.Open();
         var s= "UPDATE Authors SET name = @Name, country = @Country WHERE Id = @id";
-        con.Execute(s,author);
+        await con.ExecuteAsync(s,author);
     }
 
 }

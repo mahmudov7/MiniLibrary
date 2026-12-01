@@ -1,4 +1,3 @@
-using System.Runtime.Intrinsics.X86;
 using Dapper;
 using Domain.Interfaces;
 using Domain.Models;
@@ -8,44 +7,46 @@ namespace Infrastructure.Repositories;
 
 public class BookRepository : IBookRepository
 {
-    public void Add(Book book)
+    public async Task Add(Book book)
     {
         using var conn = Database.Connection();
         conn.Open();
         var s = "insert into Books (title,authorId,published) values (@title,@authorid,@published)";
-        conn.Execute(s,book);
+        await conn.ExecuteAsync(s,book);
     }
 
-    public void Delete(int id)
+    public async Task Delete(int id)
     {
         using var conn=Database.Connection();
         conn.Open();
         var s="delete from books where Id=@id";
-        conn.Execute(s,new {id});
+        await conn.ExecuteAsync(s,new {id});
     }
 
-    public List<Book> GetAll()
+    public async Task<List<Book>> GetAll()
     {
         using var conn = Database.Connection();
         conn.Open();
         var s = "select * from books";
-        return conn.Query<Book>(s).ToList();
+        var books = await conn.QueryAsync<Book>(s);
+        return books.ToList();
     }
 
-    public Book? GetById(int id)
+    public async Task<Book?> GetById(int id)
     {
         using var cn = Database.Connection();
         cn.Open();
         var s="select * from books where Id=@id";
-        return cn.QueryFirstOrDefault<Book>(s,new {id});
-    }ddddddddddddddddddddddddd
+        var book=await cn.QueryFirstOrDefaultAsync<Book>(s,new {id});
+        return book;
+    }
 
-    public void Update(Book book)
+    public async Task Update(Book book)
     {
         using var con = Database.Connection();
         con.Open();
         var s= "update Books SET title = @Title,authorId = @AuthorId, published = @Published where id = @Id";
-        con.Execute(s,book);
+        await con.ExecuteAsync(s,book);
     }
 
 }

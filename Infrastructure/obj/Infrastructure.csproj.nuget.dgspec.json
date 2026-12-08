@@ -1,17 +1,17 @@
 {
   "format": 1,
   "restore": {
-    "C:\\Users\\2026\\Desktop\\MiniLibrary\\Infrastructure\\Infrastructure.csproj": {}
+    "C:\\Users\\2026\\Desktop\\.Net\\MiniLibrary\\Infrastructure\\Infrastructure.csproj": {}
   },
   "projects": {
-    "C:\\Users\\2026\\Desktop\\MiniLibrary\\Domain\\Domain.csproj": {
+    "C:\\Users\\2026\\Desktop\\.Net\\MiniLibrary\\Domain\\Domain.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\2026\\Desktop\\MiniLibrary\\Domain\\Domain.csproj",
+        "projectUniqueName": "C:\\Users\\2026\\Desktop\\.Net\\MiniLibrary\\Domain\\Domain.csproj",
         "projectName": "Domain",
-        "projectPath": "C:\\Users\\2026\\Desktop\\MiniLibrary\\Domain\\Domain.csproj",
+        "projectPath": "C:\\Users\\2026\\Desktop\\.Net\\MiniLibrary\\Domain\\Domain.csproj",
         "packagesPath": "C:\\Users\\2026\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\2026\\Desktop\\MiniLibrary\\Domain\\obj\\",
+        "outputPath": "C:\\Users\\2026\\Desktop\\.Net\\MiniLibrary\\Domain\\obj\\",
         "projectStyle": "PackageReference",
         "configFilePaths": [
           "C:\\Users\\2026\\AppData\\Roaming\\NuGet\\NuGet.Config"
@@ -339,14 +339,14 @@
         }
       }
     },
-    "C:\\Users\\2026\\Desktop\\MiniLibrary\\Infrastructure\\Infrastructure.csproj": {
+    "C:\\Users\\2026\\Desktop\\.Net\\MiniLibrary\\Infrastructure\\Infrastructure.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\2026\\Desktop\\MiniLibrary\\Infrastructure\\Infrastructure.csproj",
+        "projectUniqueName": "C:\\Users\\2026\\Desktop\\.Net\\MiniLibrary\\Infrastructure\\Infrastructure.csproj",
         "projectName": "Infrastructure",
-        "projectPath": "C:\\Users\\2026\\Desktop\\MiniLibrary\\Infrastructure\\Infrastructure.csproj",
+        "projectPath": "C:\\Users\\2026\\Desktop\\.Net\\MiniLibrary\\Infrastructure\\Infrastructure.csproj",
         "packagesPath": "C:\\Users\\2026\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\2026\\Desktop\\MiniLibrary\\Infrastructure\\obj\\",
+        "outputPath": "C:\\Users\\2026\\Desktop\\.Net\\MiniLibrary\\Infrastructure\\obj\\",
         "projectStyle": "PackageReference",
         "configFilePaths": [
           "C:\\Users\\2026\\AppData\\Roaming\\NuGet\\NuGet.Config"
@@ -362,8 +362,8 @@
             "framework": "net10.0",
             "targetAlias": "net10.0",
             "projectReferences": {
-              "C:\\Users\\2026\\Desktop\\MiniLibrary\\Domain\\Domain.csproj": {
-                "projectPath": "C:\\Users\\2026\\Desktop\\MiniLibrary\\Domain\\Domain.csproj"
+              "C:\\Users\\2026\\Desktop\\.Net\\MiniLibrary\\Domain\\Domain.csproj": {
+                "projectPath": "C:\\Users\\2026\\Desktop\\.Net\\MiniLibrary\\Domain\\Domain.csproj"
               }
             }
           }
@@ -392,6 +392,10 @@
             "Npgsql": {
               "target": "Package",
               "version": "[11.0.0, )"
+            },
+            "Swashbuckle.AspNetCore": {
+              "target": "Package",
+              "version": "[11.0.1, )"
             }
           },
           "imports": [

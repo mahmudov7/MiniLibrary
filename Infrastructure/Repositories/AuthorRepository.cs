@@ -5,11 +5,12 @@ using Infrastructure.Data;
 
 namespace Infrastructure.Repositories;
 
-public class AuthorRepository : IAuthorRepository
+public class AuthorRepository(ApplicationDbContext applicationDbContext) : IAuthorRepository
 {
+    private readonly ApplicationDbContext _context = applicationDbContext;
     public async Task Add(Author author)
     {
-        using var con = Database.Connection();
+        using var con = _context.Connection();
         con.Open();
         var s = "insert into authors (Name,Country) values (@Name,@Country)";
         await con.ExecuteAsync(s,author);
@@ -17,7 +18,7 @@ public class AuthorRepository : IAuthorRepository
 
     public async Task Delete(int id)
     {
-        using var con = Database.Connection();
+        using var con = _context.Connection();
         con.Open();
         var s = "Delete from Authors where Id=@id";
         await con.ExecuteAsync(s,new {id});
@@ -25,7 +26,7 @@ public class AuthorRepository : IAuthorRepository
 
     public async Task<List<Author>> GetAll()
     {
-        using var conn = Database.Connection();
+        using var conn = _context.Connection();
         conn.Open();
         var s="select * from Authors";
         var b = await conn.QueryAsync<Author>(s);
@@ -34,7 +35,7 @@ public class AuthorRepository : IAuthorRepository
 
     public async Task<Author?> GetById(int id)
     {
-        using var conn = Database.Connection();
+        using var conn = _context.Connection();
         conn.Open();
         var s = "select * from authors where Id=@id";
         var b = await conn.QueryFirstOrDefaultAsync<Author>(s, new{id});
@@ -43,7 +44,7 @@ public class AuthorRepository : IAuthorRepository
 
     public async Task Update(Author author)
     {
-        using var con = Database.Connection();
+        using var con = _context.Connection();
         con.Open();
         var s= "UPDATE Authors SET name = @Name, country = @Country WHERE Id = @id";
         await con.ExecuteAsync(s,author);

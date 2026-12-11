@@ -5,11 +5,12 @@ using Infrastructure.Data;
 
 namespace Infrastructure.Repositories;
 
-public class BookRepository : IBookRepository
+public class BookRepository(ApplicationDbContext applicationDbContext) : IBookRepository
 {
+    private readonly ApplicationDbContext _context = applicationDbContext;
     public async Task Add(Book book)
     {
-        using var conn = Database.Connection();
+        using var conn = _context.Connection();
         conn.Open();
         var s = "insert into Books (title,authorId,published) values (@title,@authorid,@published)";
         await conn.ExecuteAsync(s,book);
@@ -17,7 +18,7 @@ public class BookRepository : IBookRepository
 
     public async Task Delete(int id)
     {
-        using var conn=Database.Connection();
+        using var conn=_context.Connection();
         conn.Open();
         var s="delete from books where Id=@id";
         await conn.ExecuteAsync(s,new {id});
@@ -25,7 +26,7 @@ public class BookRepository : IBookRepository
 
     public async Task<List<Book>> GetAll()
     {
-        using var conn = Database.Connection();
+        using var conn = _context.Connection();
         conn.Open();
         var s = "select * from books";
         var books = await conn.QueryAsync<Book>(s);
@@ -34,7 +35,7 @@ public class BookRepository : IBookRepository
 
     public async Task<Book?> GetById(int id)
     {
-        using var cn = Database.Connection();
+        using var cn = _context.Connection();
         cn.Open();
         var s="select * from books where Id=@id";
         var book=await cn.QueryFirstOrDefaultAsync<Book>(s,new {id});
@@ -43,7 +44,7 @@ public class BookRepository : IBookRepository
 
     public async Task Update(Book book)
     {
-        using var con = Database.Connection();
+        using var con = _context.Connection();
         con.Open();
         var s= "update Books SET title = @Title,authorId = @AuthorId, published = @Published where id = @Id";
         await con.ExecuteAsync(s,book);

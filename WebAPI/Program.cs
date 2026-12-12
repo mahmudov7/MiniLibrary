@@ -7,7 +7,7 @@ builder.Services.
 
 builder.Services.AddScoped<ApplicationDbContext>();
 builder.Services.AddScoped<IAuthorRepository, AuthorRepository>();
-
+builder.Services.AddScoped<IBookRepository, BookRepository>();
 
 var app = builder.Build();
 

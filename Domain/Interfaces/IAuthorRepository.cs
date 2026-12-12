@@ -9,4 +9,6 @@ public interface IAuthorRepository
     Task Update(Author author);
     Task Delete(int id);
     Task<List<Author>> GetAll();
+    Task AddAuthorAsync(Author author);
+
 }
